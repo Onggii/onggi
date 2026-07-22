@@ -1,0 +1,40 @@
+"use strict";(()=>{var e={};e.id=567,e.ids=[567],e.modules={399:e=>{e.exports=require("next/dist/compiled/next-server/app-page.runtime.prod.js")},517:e=>{e.exports=require("next/dist/compiled/next-server/app-route.runtime.prod.js")},8893:e=>{e.exports=require("buffer")},4770:e=>{e.exports=require("crypto")},2048:e=>{e.exports=require("fs")},5861:e=>{e.exports=require("node:sqlite")},5315:e=>{e.exports=require("path")},6162:e=>{e.exports=require("stream")},1764:e=>{e.exports=require("util")},7717:(e,r,s)=>{s.r(r),s.d(r,{originalPathname:()=>T,patchFetch:()=>y,requestAsyncStorage:()=>g,routeModule:()=>d,serverHooks:()=>E,staticGenerationAsyncStorage:()=>h});var t={};s.r(t),s.d(t,{GET:()=>_,POST:()=>p});var n=s(9303),i=s(8716),u=s(670),a=s(7070),l=s(4191),o=s.n(l),c=s(7999);async function p(e){let r=(0,c.getCurrentUser)(e);if(!r)return a.NextResponse.json({error:"로그인이 필요해요."},{status:401});try{o().initDb();let s=await e.json(),t=function(e){let{age:r,gender:s,height:t,weight:n,breakfast_count:i=0,avg_meals:u=0,under_one_meal_days:a=0,skip_reason:l="",fatigue:o="no",dizziness:c="no",concentration:p="no",weight_loss:_="no",menstrual_irregular:d="no",eating_guilt:g="no",body_image_restrict:h="no",purge:E="no",exercise_anxiety:T="no"}=e,y=function(e,r){if(!e||!r)return null;let s=e/100;return r/(s*s)}(t,n),f=null!==y&&y<18.5;return"severe"===_||a>=4||"severe"===o&&"yes"===c||"yes"===E||"severe"===g||"yes"===T||f&&("yes"===d||"yes"===c)||"돈 부족"===l||"yes"===h&&"다이어트"===l?{level:"도움필요",bmi:y,reasons:function(e,{bmi:r,underweight:s}){let t=[];return"severe"===e.weight_loss&&t.push("최근 한 달 사이 체중이 급격히 줄었어요."),e.under_one_meal_days>=4&&t.push("하루 한 끼 이하로 먹은 날이 최근 7일 중 4일 이상이에요."),"yes"===e.purge&&t.push("먹고 나서 토하려 한 적이 있어요."),"severe"===e.eating_guilt&&t.push("먹는 것에 대한 죄책감이나 두려움이 커요."),"yes"===e.exercise_anxiety&&t.push("운동을 하지 않으면 불안해서 과도하게 운동해요."),s&&("yes"===e.menstrual_irregular||"yes"===e.dizziness)&&t.push("저체중 의심과 함께 어지러움 또는 생리 불순이 있어요."),"돈 부족"===e.skip_reason&&t.push("식사를 못 하는 이유가 경제적 어려움이에요."),"yes"===e.body_image_restrict&&"다이어트"===e.skip_reason&&t.push("체형 때문에 일부러 굶는 행동이 반복돼요."),0===t.length&&t.push("혼자 관리하기 어려운 신호가 있어요."),t}(e,{bmi:y,underweight:f})}:f||i<=1||u<2||a>=2||"yes"===o&&("yes"===c||"yes"===p)||"yes"===h||"yes"===d||"yes"===_?{level:"주의",bmi:y,reasons:function(e,{bmi:r,underweight:s}){let t=[];return s&&t.push(`BMI가 ${r?r.toFixed(1):"?"}로 저체중 범위로 의심돼요.`),e.breakfast_count<=1&&t.push("최근 7일 중 아침을 0~1회만 먹었어요."),e.avg_meals<2&&t.push("하루 평균 식사 횟수가 2회 미만이에요."),e.under_one_meal_days>=2&&t.push("최근 7일 중 하루 한 끼 이하로 먹은 날이 2일 이상이에요."),"yes"===e.fatigue&&("yes"===e.dizziness||"yes"===e.concentration)&&t.push("피로감, 어지러움, 집중력 저하가 함께 있어요."),"yes"===e.body_image_restrict&&t.push("체형 때문에 식사를 줄인 적이 있어요."),"yes"===e.menstrual_irregular&&t.push("생리 불순이 있어요."),"yes"===e.weight_loss&&t.push("최근 한 달 사이 체중이 줄었어요."),t}(e,{bmi:y,underweight:f})}:i>=2&&i<=4||u>=2&&u<3||1===a||"yes"===o||"yes"===c||"yes"===p||"slight"===_||"다이어트"===l?{level:"관심",bmi:y,reasons:function(e,{bmi:r,underweight:s}){let t=[];return e.breakfast_count>=2&&e.breakfast_count<=4&&t.push("최근 7일 중 아침을 2~4회만 먹었어요."),e.avg_meals>=2&&e.avg_meals<3&&t.push("하루 식사량이 들쭉날쭉해요."),1===e.under_one_meal_days&&t.push("최근 7일 중 하루 한 끼 이하로 먹은 날이 있었어요."),"yes"===e.fatigue&&t.push("가끔 피로감을 느껴요."),"yes"===e.dizziness&&t.push("가끔 어지러움이 있어요."),"yes"===e.concentration&&t.push("집중력이 떨어질 때가 있어요."),"slight"===e.weight_loss&&t.push("최근 체중이 조금 줄었다고 느껴요."),"다이어트"===e.skip_reason&&t.push("다이어트 압박감이 있어요."),t}(e,{bmi:y,underweight:f})}:{level:"안정",bmi:y,reasons:["식사 리듬이 비교적 안정적이에요."]}}(s),n=o().prepare(`INSERT INTO self_checks (
+          user_id, age, gender, height, weight, breakfast_count, avg_meals,
+          under_one_meal_days, skip_reason, fatigue, dizziness, concentration,
+          weight_loss, menstrual_irregular, eating_guilt, body_image_restrict,
+          purge, exercise_anxiety, level
+        ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(r.uid,s.age??null,s.gender??null,s.height??null,s.weight??null,s.breakfast_count??null,s.avg_meals??null,s.under_one_meal_days??null,s.skip_reason??null,s.fatigue??null,s.dizziness??null,s.concentration??null,s.weight_loss??null,s.menstrual_irregular??null,s.eating_guilt??null,s.body_image_restrict??null,s.purge??null,s.exercise_anxiety??null,t.level);return a.NextResponse.json({id:n.lastInsertRowid,level:t.level})}catch(e){return a.NextResponse.json({error:"자가 점검 저장에 실패했어요."},{status:500})}}async function _(e){let r=(0,c.getCurrentUser)(e);if(!r)return a.NextResponse.json({error:"로그인이 필요해요."},{status:401});try{o().initDb();let e=o().prepare("SELECT * FROM self_checks WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").all(r.uid);return a.NextResponse.json({checks:e})}catch(e){return a.NextResponse.json({error:"조회에 실패했어요."},{status:500})}}let d=new n.AppRouteRouteModule({definition:{kind:i.x.APP_ROUTE,page:"/api/selfcheck/route",pathname:"/api/selfcheck",filename:"route",bundlePath:"app/api/selfcheck/route"},resolvedPagePath:"/Users/kwonminse/projects/onggi/app/api/selfcheck/route.js",nextConfigOutput:"",userland:t}),{requestAsyncStorage:g,staticGenerationAsyncStorage:h,serverHooks:E}=d,T="/api/selfcheck/route";function y(){return(0,u.patchFetch)({serverHooks:E,staticGenerationAsyncStorage:h})}},7999:(e,r,s)=>{let t=s(1482),n=s(2023),i=process.env.ONGI_JWT_SECRET||"onggi-local-secret-change-me";function u(e){return t.sign(e,i,{expiresIn:"30d"})}function a(e){try{return t.verify(e,i)}catch(e){return null}}function l(e){let r=e.headers.get("authorization");if(r&&r.startsWith("Bearer "))return r.slice(7);let s=e.headers.get("cookie");if(s){let e=s.match(/ongi_token=([^;]+)/);if(e)return e[1]}return null}e.exports={hashPassword:function(e){return n.hashSync(e,10)},verifyPassword:function(e,r){return n.compareSync(e,r)},signToken:u,signUserToken:function(e){return u({uid:e.id,userId:e.user_id,admin:!!e.is_admin})},verifyToken:a,getTokenFromReq:l,getCurrentUser:function(e){let r=l(e);return r?a(r):null}}},4191:(e,r,s)=>{let t=s(5315),n=s(2048),{DatabaseSync:i}=s(5861),u=t.join(process.cwd(),"data","onggi.db");n.existsSync(t.dirname(u))||n.mkdirSync(t.dirname(u),{recursive:!0});let a=new i(u),l=a.prepare.bind(a);function o(e,r){if(!r||0===r.length)return{sql:e,named:{}};let s=0,t={};return{sql:e.replace(/\?/g,()=>{let e="$p"+(s+=1);return t[e]=r[s-1],e}),named:t}}a.exec("PRAGMA journal_mode = WAL;"),a.exec("PRAGMA foreign_keys = ON;"),e.exports=a,e.exports.prepare=function(e){let r=l(e);return{get(...s){if(0===s.length)return r.get();let{sql:t,named:n}=o(e,s);return l(t).get(n)},all(...s){if(0===s.length)return r.all();let{sql:t,named:n}=o(e,s);return l(t).all(n)},run(...s){if(0===s.length)return r.run();let{sql:t,named:n}=o(e,s);return l(t).run(n)}}},e.exports.initDb=function(){a.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT UNIQUE NOT NULL,
+      password_hash TEXT NOT NULL,
+      nickname TEXT,
+      is_admin INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT (datetime('now','localtime'))
+    );
+
+    CREATE TABLE IF NOT EXISTS self_checks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      age INTEGER,
+      gender TEXT,
+      height REAL,
+      weight REAL,
+      breakfast_count INTEGER,
+      avg_meals REAL,
+      under_one_meal_days INTEGER,
+      skip_reason TEXT,
+      fatigue TEXT,
+      dizziness TEXT,
+      concentration TEXT,
+      weight_loss TEXT,
+      menstrual_irregular TEXT,
+      eating_guilt TEXT,
+      body_image_restrict TEXT,
+      purge TEXT,
+      exercise_anxiety TEXT,
+      level TEXT,
+      created_at TEXT DEFAULT (datetime('now','localtime')),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+  `),a.prepare("PRAGMA table_info(users)").all().some(e=>"is_admin"===e.name)||a.exec("ALTER TABLE users ADD COLUMN is_admin INTEGER DEFAULT 0")}}};var r=require("../../../webpack-runtime.js");r.C(e);var s=e=>r(r.s=e),t=r.X(0,[276,644],()=>s(7717));module.exports=t})();

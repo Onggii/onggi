@@ -1,0 +1,18 @@
+{
+  "name": "onggi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "온끼 - 끼니를 자주 거르는 청소년을 위한 성장 에너지 자가점검 및 현실적 한 끼 추천 (로컬 전용)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "next": "14.2.33",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

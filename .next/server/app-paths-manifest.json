@@ -1,0 +1,20 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/api/admin/checks/route": "app/api/admin/checks/route.js",
+  "/api/admin/route": "app/api/admin/route.js",
+  "/api/admin/users/route": "app/api/admin/users/route.js",
+  "/api/auth/login/route": "app/api/auth/login/route.js",
+  "/api/auth/change-password/route": "app/api/auth/change-password/route.js",
+  "/api/auth/me/route": "app/api/auth/me/route.js",
+  "/api/auth/withdraw/route": "app/api/auth/withdraw/route.js",
+  "/api/auth/register/route": "app/api/auth/register/route.js",
+  "/history/page": "app/history/page.js",
+  "/login/page": "app/login/page.js",
+  "/api/selfcheck/route": "app/api/selfcheck/route.js",
+  "/mypage/page": "app/mypage/page.js",
+  "/page": "app/page.js",
+  "/recommend/page": "app/recommend/page.js",
+  "/selfcheck/page": "app/selfcheck/page.js",
+  "/register/page": "app/register/page.js"
+}

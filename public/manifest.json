@@ -1,0 +1,26 @@
+{
+  "name": "온끼 - 지금 내 한 끼",
+  "short_name": "온끼",
+  "description": "끼니를 자주 거르는 청소년을 위한 성장 에너지 자가점검과 현실적 한 끼 추천",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff7f0",
+  "theme_color": "#ff7a59",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
